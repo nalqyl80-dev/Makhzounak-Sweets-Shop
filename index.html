@@ -39,7 +39,7 @@
 
       <div class="header-actions">
         <button class="owner-wa-header-btn" onclick="openOwnerWhatsAppDirect()" title="تواصل مباشر مع واتساب مالك المتجر">
-          💬 واتساب المالك
+          💬 تواصل معنا
         </button>
         <button class="cart-btn" onclick="openCartModal()">
           🛒 السلة (<span id="cart-count">0</span>)
@@ -62,9 +62,9 @@
             <button class="btn btn-accent" onclick="document.getElementById('categories-anchor').scrollIntoView({behavior:'smooth'})">
               استكشف أقسام الحلويات ↓
             </button>
-            <button class="btn btn-outline" onclick="switchTab('dashboard-view')">
+            <!-- <button class="btn btn-outline" onclick="switchTab('dashboard-view')">
               إعداد رقم المالك ولوحة AI ⚙️
-            </button>
+            </button> -->
           </div>
         </div>
 
@@ -138,8 +138,8 @@
       <div class="ai-panel" id="owner-settings-box">
         <div class="ai-header">
           <div class="ai-title-wrap">
-            <span class="ai-badge">🤖 مساعد مخزونك AI المجاني</span>
-            <h3 style="font-size:1.15rem; color:var(--primary-choco);">المتنبئ الذكي باحتياجات المتجر وإشعارات واتساب المالك</h3>
+            <span class="ai-badge">🤖 مساعد مخزونك الذكي المجاني</span>
+            <h3 style="font-size:1.15rem; color:var(--primary-choco);">المتنبئ الذكي باحتياجات المتجر وإشعارات تواصل معنا</h3>
           </div>
 
           <div class="owner-phone-bar">
@@ -176,7 +176,7 @@
               <th>السعر (ر.س)</th>
               <th>الكمية المتوفرة</th>
               <th>الحد الأدنى</th>
-              <th>توقع الذكاء الاصطناعي (AI)</th>
+              <th>التوقع الذكي</th>
               <th>الحالة</th>
               <th>إجراءات</th>
             </tr>
@@ -231,6 +231,16 @@
           </ul>
         </div>
       </div>
+
+      <h2 class="section-title" style="margin-top:30px;">خطة الأعمال التشغيلية</h2>
+      <div class="bmc-grid">
+        <div class="bmc-card"><h4>🛍️ المنتجات والخدمات</h4><ul><li>عرض وبيع الحلويات حسب الفئات.</li><li>إدارة بيانات المنتجات والأسعار والكميات.</li><li>تقارير المخزون والمبيعات والفواتير.</li></ul></div>
+        <div class="bmc-card"><h4>📣 قنوات الوصول للعملاء</h4><ul><li>المتجر الإلكتروني.</li><li>التواصل المباشر عبر واتساب.</li><li>أكواد الخصم والعروض الترويجية.</li></ul></div>
+        <div class="bmc-card"><h4>💰 مصادر الإيرادات</h4><ul><li>بيع منتجات الحلويات.</li><li>باقات الطلبات والتجهيز للمناسبات.</li><li>طلبات الشركات والضيافة عند توفرها.</li></ul></div>
+        <div class="bmc-card"><h4>⚙️ العمليات الأساسية</h4><ul><li>إضافة المنتجات وتحديث المخزون.</li><li>تسجيل المبيعات وخصم الكميات.</li><li>مراجعة تنبيهات النقص وإعادة التوريد.</li></ul></div>
+        <div class="bmc-card"><h4>🤝 الموارد والشركاء</h4><ul><li>موردو المواد الخام والحلويات.</li><li>التغليف والتوصيل.</li><li>مالك المتجر ومسؤول إدارة الطلبات.</li></ul></div>
+        <div class="bmc-card"><h4>📈 مؤشرات قياس الأداء</h4><ul><li>قيمة المبيعات وعدد الطلبات.</li><li>نسبة المنتجات منخفضة المخزون.</li><li>معدل نفاد الأصناف وسرعة إعادة التوريد.</li></ul></div>
+      </div>
     </section>
   </main>
 
@@ -268,16 +278,16 @@
       <div class="footer-col">
         <h4>📞 تواصل مع مالك المتجر</h4>
         <p style="margin-bottom:10px;">
-          رقم واتساب المالك المعتمد:<br/>
+           تواصل معنا :<br/>
           <strong id="footer-owner-phone" style="color:#F6D5B0; direction:ltr; display:inline-block;">966500000000</strong>
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-whatsapp" style="font-size:0.85rem; padding:8px 14px;" onclick="openOwnerWhatsAppDirect()">
-            💬 فتح واتساب المالك
+          <!-- <button class="btn btn-whatsapp" style="font-size:0.85rem; padding:8px 14px;" onclick="openOwnerWhatsAppDirect()">
+            💬  تواصل معنا
           </button>
           <button class="btn btn-outline" style="font-size:0.82rem; padding:8px 12px;" onclick="goToOwnerPhoneInput()">
             ✏️ تعديل الرقم
-          </button>
+          </button> -->
         </div>
       </div>
     </div>
@@ -288,7 +298,7 @@
 
   <!-- زر واتساب عائم للتواصل السريع مع المالك -->
   <button class="floating-wa-btn" onclick="openOwnerWhatsAppDirect()" title="تواصل مباشر مع واتساب مالك المتجر">
-    💬 واتساب المالك
+    💬 تواصل معنا
   </button>
 
   <!-- نافذة سلة المشتريات + كود الخصم الترويجي -->
