@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مخزونك للحلويات | متجر إلكتروني ذكي بإدارة المخزون بالذكاء الاصطناعي</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- مكتبة SheetJS لتصدير ملفات Excel (.xlsx) و CSV الحقيقية -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- شريط علوي -->
+  <div class="top-banner">
+    <span class="badge">متجر تجريبي ذكي AI</span>
+    <span>بخطوة ذكية.. مخزونك دائماً بأمان وتحت السيطرة | الأسعار بالريال السعودي (ر.س)</span>
+    <span class="promo-pill" onclick="copyPromoCode('SWEET15')" title="اضغط لنسخ كود الخصم">🎁 كود خصم 15%: SWEET15</span>
+  </div>
+
+  <!-- الهيدر والتنقل -->
+  <header>
+    <div class="nav-container">
+      <div class="brand-area">
+        <img src="assets/logo.svg" alt="شعار متجر مخزونك للحلويات" />
+      </div>
+
+      <nav class="nav-tabs" aria-label="التنقل الرئيسي">
+        <button class="tab-btn active" data-tab="store-view" onclick="switchTab('store-view')">
+          🍰 واجهة المتجر
+        </button>
+        <button class="tab-btn" data-tab="dashboard-view" onclick="switchTab('dashboard-view')">
+          🤖 لوحة مخزونك الذكية
+          <span class="alert-pill" id="nav-alert-count">0</span>
+        </button>
+        <button class="tab-btn" data-tab="about-view" onclick="switchTab('about-view')">
+          📋 الرؤية وخطة المشروع
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="owner-wa-header-btn" onclick="openOwnerWhatsAppDirect()" title="تواصل مباشر مع واتساب مالك المتجر">
+          💬 واتساب المالك
+        </button>
+        <button class="cart-btn" onclick="openCartModal()">
+          🛒 السلة (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم الأول: واجهة المتجر للعملاء -->
+    <section id="store-view" class="view-section active">
+      <div class="hero-card">
+        <div>
+          <span class="hero-tag">✨ حلويات فاخرة طازجة يومياً</span>
+          <h1>أشهى الحلويات الشرقية والغربية.. بتجربة تسوق ذكية!</h1>
+          <p>
+            نجمع بين فن صناعة الحلويات الفاخرة وبين تقنيات <strong>مشروع مخزونك</strong> المدعومة بالذكاء الاصطناعي لضمان توفر منتجاتك المفضلة طازجة دائماً دون انقطاع.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="document.getElementById('categories-anchor').scrollIntoView({behavior:'smooth'})">
+              استكشف أقسام الحلويات ↓
+            </button>
+            <button class="btn btn-outline" onclick="switchTab('dashboard-view')">
+              إعداد رقم المالك ولوحة AI ⚙️
+            </button>
+          </div>
+        </div>
+
+        <div class="vision-mission-grid">
+          <div class="vm-box">
+            <h3>👁️ رؤيتنا</h3>
+            <p>أن نكون المنصة الأولى في المملكة لإدارة المخزون بذكاء، مما يساعد متاجر الحلويات على النمو وتحقيق الكفاءة والربحية وتقليل الهدر.</p>
+          </div>
+          <div class="vm-box">
+            <h3>🎯 رسالتنا</h3>
+            <p>تقديم حل رقمي بسيط وعملي يساعد أصحاب المتاجر على تسويق منتجاتهم ومتابعة مخزونهم لحظياً والتنبؤ باحتياجاتهم المستقبلية.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقات أقسام الحلويات التفاعلية -->
+      <div id="categories-anchor" class="section-header">
+        <h2 class="section-title">أقسام الحلويات في متجرنا</h2>
+        <span style="font-size:0.9rem; color:var(--text-muted);">اختر قسماً لتصفية المنتجات أو استعرض جميع الأقسام أدناه</span>
+      </div>
+
+      <div class="categories-showcase" id="categories-showcase">
+        <!-- يتم توليد بطاقات الأقسام تلقائياً -->
+      </div>
+
+      <!-- عرض المنتجات مقسمة حسب الأقسام مع صور توضيحية -->
+      <div id="categorized-products-container">
+        <!-- يتم تعبئة الأقسام والمنتجات تلقائياً عبر JavaScript -->
+      </div>
+    </section>
+
+    <!-- القسم الثاني: لوحة التحكم والذكاء الاصطناعي -->
+    <section id="dashboard-view" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">لوحة تحكم مخزونك الذكية (AI Inventory)</h2>
+          <p style="color:var(--text-muted); font-size:0.92rem;">مراقبة لحظية للمخزون، توقع مواعيد النفاد، وإرسال تنبيهات فورية لهاتف مالك المتجر.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="exportToCSV()">📄 تصدير CSV</button>
+          <button class="btn btn-primary" onclick="exportToExcel()">📊 تصدير Excel (.xlsx)</button>
+          <button class="btn btn-accent" onclick="openProductModal()">➕ إضافة منتج جديد</button>
+        </div>
+      </div>
+
+      <!-- مؤشرات الأداء الرئيسية -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي أصناف الحلويات</div>
+          <div class="kpi-value" id="kpi-total-items">0</div>
+          <div class="kpi-sub" style="color:var(--sage-green);">موزعة على 5 أقسام</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">قيمة المخزون الحالية</div>
+          <div class="kpi-value" id="kpi-stock-value">0 ر.س</div>
+          <div class="kpi-sub" style="color:var(--text-muted);">بالريال السعودي</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي المبيعات التجريبية</div>
+          <div class="kpi-value" id="kpi-total-sales">0 ر.س</div>
+          <div class="kpi-sub" id="kpi-orders-count" style="color:var(--accent-caramel);">0 طلبات منفذة</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">تنبيهات النواقص (AI)</div>
+          <div class="kpi-value" id="kpi-low-stock" style="color:var(--danger-red);">0</div>
+          <div class="kpi-sub" style="color:var(--danger-red);">تحتاج إعادة طلب عاجلة</div>
+        </div>
+      </div>
+
+      <!-- مساعد الذكاء الاصطناعي وإعداد رقم مالك المتجر -->
+      <div class="ai-panel" id="owner-settings-box">
+        <div class="ai-header">
+          <div class="ai-title-wrap">
+            <span class="ai-badge">🤖 مساعد مخزونك AI المجاني</span>
+            <h3 style="font-size:1.15rem; color:var(--primary-choco);">المتنبئ الذكي باحتياجات المتجر وإشعارات واتساب المالك</h3>
+          </div>
+
+          <div class="owner-phone-bar">
+            <label for="owner-phone" style="font-size:0.85rem; font-weight:700;">📱 رقم واتساب مالك المتجر:</label>
+            <input type="text" id="owner-phone" value="966500000000" placeholder="9665XXXXXXXX" />
+            <button class="btn btn-primary" style="padding:7px 14px; font-size:0.84rem;" onclick="saveOwnerPhone()">💾 حفظ الرقم</button>
+            <button class="btn btn-whatsapp" style="padding:7px 14px; font-size:0.84rem;" onclick="sendWhatsAppSummary()">
+              📲 إرسال تنبيه النواقص للواتساب
+            </button>
+          </div>
+        </div>
+
+        <div class="alerts-list" id="ai-alerts-container">
+          <!-- تنبيهات الذكاء الاصطناعي -->
+        </div>
+      </div>
+
+      <!-- شريط أدوات الجدول -->
+      <div class="toolbar">
+        <input type="text" id="search-inventory" placeholder="🔍 ابحث باسم المنتج أو القسم..." oninput="renderInventoryTable()" style="padding:9px 14px; border:1px solid var(--border-light); border-radius:10px; width:280px; font-family:inherit;" />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="simulateDaySales()">⚡ محاكاة مبيعات يوم كامل (اختبار AI)</button>
+          <button class="btn btn-danger" onclick="resetDemoData()">🔄 استعادة البيانات الافتراضية</button>
+        </div>
+      </div>
+
+      <!-- جدول إدارة المخزون -->
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>القسم</th>
+              <th>السعر (ر.س)</th>
+              <th>الكمية المتوفرة</th>
+              <th>الحد الأدنى</th>
+              <th>توقع الذكاء الاصطناعي (AI)</th>
+              <th>الحالة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-table-body">
+            <!-- صفوف المنتجات -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: الرؤية وخطة الأعمال -->
+    <section id="about-view" class="view-section">
+      <div class="hero-card" style="grid-template-columns: 1fr;">
+        <div>
+          <span class="hero-tag">نموذج وخطة أعمال مشروع مخزونك</span>
+          <h1>مخزونك — نظام إدارة المخزون الذكي للمتاجر الإلكترونية والمحلية</h1>
+          <p>
+            تم تطوير هذا المتجر التجريبي ليجمع بين واجهة بيع الحلويات الجذابة وبين نواة <strong>مشروع مخزونك</strong>؛ حيث يراقب الذكاء الاصطناعي حركة البيع ويحسب معدل الاستهلاك اليومي ويرسل إشعارات تلقائية لرقم مالك المتجر قبل نفاد أي صنف.
+          </p>
+        </div>
+      </div>
+
+      <div class="bmc-grid">
+        <div class="bmc-card">
+          <h4>👁️ الرؤية (Vision)</h4>
+          <p style="color:var(--text-muted); font-size:0.92rem;">
+            أن نكون المنصة الأولى في المملكة لإدارة المخزون بذكاء، مما يساعد المتاجر على النمو وتحقيق الكفاءة والربحية.
+          </p>
+        </div>
+        <div class="bmc-card">
+          <h4>🎯 الرسالة (Mission)</h4>
+          <p style="color:var(--text-muted); font-size:0.92rem;">
+            تقديم حل رقمي بسيط وعملي يساعد أصحاب المتاجر على متابعة مخزونهم والتنبؤ باحتياجاتهم المستقبلية.
+          </p>
+        </div>
+        <div class="bmc-card">
+          <h4>💎 القيمة المقترحة (Value Proposition)</h4>
+          <ul>
+            <li>متابعة المخزون في الوقت الفعلي.</li>
+            <li>تنبيهات ذكية عند انخفاض الكميات إلى رقم المالك.</li>
+            <li>توقع احتياجات إعادة الطلب بالذكاء الاصطناعي.</li>
+            <li>تصدير تقارير Excel و CSV وفواتير PDF.</li>
+          </ul>
+        </div>
+        <div class="bmc-card">
+          <h4>👥 السوق المستهدف (Target Market)</h4>
+          <ul>
+            <li>متاجر الحلويات والمخابز الإلكترونية والمحلية.</li>
+            <li>المتاجر الصغيرة والمتوسطة.</li>
+            <li>أصحاب المشاريع الفردية والأسر المنتجة.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- تذييل الموقع الاحترافي (Footer) -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>🍰 متجر مخزونك للحلويات</h4>
+        <p>
+          متجر حلويات إلكتروني ذكي مدعوم بتقنيات الذكاء الاصطناعي لمتابعة المخزون والتنبؤ بالطلب وتقديم تجربة تسوق طازجة ومميزة في المملكة العربية السعودية.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>🔗 روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><button onclick="switchTab('store-view')">واجهة المتجر والأقسام</button></li>
+          <li><button onclick="switchTab('dashboard-view')">لوحة تحكم مخزونك الذكية (AI)</button></li>
+          <li><button onclick="switchTab('about-view')">الرؤية والرسالة وخطة الأعمال</button></li>
+          <li><button onclick="openCartModal()">سلة المشتريات وكود الخصم</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>🧁 أقسام الحلويات</h4>
+        <ul class="footer-links">
+          <li><button onclick="selectCategoryFromFooter('كيك وتورتات')">كيك وتورتات فاخرة</button></li>
+          <li><button onclick="selectCategoryFromFooter('حلويات شرقية')">حلويات شرقية أصيلة</button></li>
+          <li><button onclick="selectCategoryFromFooter('شوكولاتة وبراونيز')">شوكولاتة وبراونيز</button></li>
+          <li><button onclick="selectCategoryFromFooter('مخبوزات وحلى قهوة')">مخبوزات وحلى قهوة</button></li>
+          <li><button onclick="selectCategoryFromFooter('ماكرون وحلويات فرنسية')">ماكرون وحلويات فرنسية</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>📞 تواصل مع مالك المتجر</h4>
+        <p style="margin-bottom:10px;">
+          رقم واتساب المالك المعتمد:<br/>
+          <strong id="footer-owner-phone" style="color:#F6D5B0; direction:ltr; display:inline-block;">966500000000</strong>
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-whatsapp" style="font-size:0.85rem; padding:8px 14px;" onclick="openOwnerWhatsAppDirect()">
+            💬 فتح واتساب المالك
+          </button>
+          <button class="btn btn-outline" style="font-size:0.82rem; padding:8px 12px;" onclick="goToOwnerPhoneInput()">
+            ✏️ تعديل الرقم
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      جميع الحقوق محفوظة © 2026 مشروع <strong>مخزونك</strong> — نظام إدارة المخزون الذكي للمتاجر الإلكترونية | العملة: الريال السعودي (ر.س)
+    </div>
+  </footer>
+
+  <!-- زر واتساب عائم للتواصل السريع مع المالك -->
+  <button class="floating-wa-btn" onclick="openOwnerWhatsAppDirect()" title="تواصل مباشر مع واتساب مالك المتجر">
+    💬 واتساب المالك
+  </button>
+
+  <!-- نافذة سلة المشتريات + كود الخصم الترويجي -->
+  <div class="modal-backdrop" id="cart-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🛒 سلة مشترياتك</h3>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeCartModal()">✕</button>
+      </div>
+      <div id="cart-items-container"></div>
+
+      <!-- قسم كود الخصم الترويجي -->
+      <div class="promo-box">
+        <label style="font-size:0.86rem; font-weight:800; color:var(--primary-choco);">🎟️ هل لديك كود خصم ترويجي؟</label>
+        <div style="font-size:0.78rem; color:var(--text-muted);">جرّب: <strong>SWEET15</strong> (خصم 15%) أو <strong>MAKHZONAK20</strong> (خصم 20%)</div>
+        <div class="promo-input-row">
+          <input type="text" id="promo-code-input" placeholder="أدخل كود الخصم هنا..." />
+          <button class="btn btn-accent" type="button" onclick="applyPromoCode()">تطبيق</button>
+        </div>
+        <div id="promo-status-msg" style="font-size:0.82rem; margin-top:6px; font-weight:700;"></div>
+      </div>
+
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-light);">
+        <div style="display:flex; justify-content:space-between; font-size:0.92rem; color:var(--text-muted); margin-bottom:4px;">
+          <span>المجموع الفرعي:</span>
+          <span id="cart-subtotal-price">0 ر.س</span>
+        </div>
+        <div id="cart-discount-row" style="display:none; justify-content:space-between; font-size:0.92rem; color:var(--sage-green); font-weight:700; margin-bottom:4px;">
+          <span>الخصم الترويجي:</span>
+          <span id="cart-discount-amount">- 0 ر.س</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+          <strong>الإجمالي النهائي:</strong>
+          <span id="cart-total-price" style="font-size:1.3rem; font-weight:900; color:var(--primary-choco);">0 ر.س</span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; display:flex; gap:10px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="checkoutCart()">✅ إتمام الطلب وإصدار فاتورة PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الفاتورة الإلكترونية القابلة للطباعة والحفظ كـ PDF -->
+  <div class="modal-backdrop" id="invoice-modal">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-header no-print">
+        <h3>🧾 فاتورة مبيعات إلكترونية</h3>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeInvoiceModal()">✕</button>
+      </div>
+      <div class="invoice-box" id="invoice-content">
+        <!-- يتم تعبئة الفاتورة تلقائياً -->
+      </div>
+      <div class="no-print" style="margin-top:16px; display:flex; gap:10px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="window.print()">🖨️ طباعة / حفظ الفاتورة بصيغة PDF</button>
+        <button class="btn btn-outline" onclick="closeInvoiceModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة / تعديل منتج -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="product-modal-title">➕ إضافة منتج حلويات جديد</h3>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeProductModal()">✕</button>
+      </div>
+      <form id="product-form" onsubmit="saveProductForm(event)">
+        <input type="hidden" id="prod-id" />
+        <div class="form-group">
+          <label>اسم المنتج</label>
+          <input type="text" id="prod-name" required placeholder="مثال: كيكة العسل الروسية" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>القسم</label>
+            <select id="prod-category">
+              <option value="كيك وتورتات">كيك وتورتات</option>
+              <option value="حلويات شرقية">حلويات شرقية</option>
+              <option value="شوكولاتة وبراونيز">شوكولاتة وبراونيز</option>
+              <option value="مخبوزات وحلى قهوة">مخبوزات وحلى قهوة</option>
+              <option value="ماكرون وحلويات فرنسية">ماكرون وحلويات فرنسية</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>شكل / صورة المنتج</label>
+            <select id="prod-image">
+              <option value="assets/choco_cake.svg">🎂 تورتة شوكولاتة فاخرة</option>
+              <option value="assets/kunafa.svg">🥮 كنافة بالقشطة والفستق</option>
+              <option value="assets/brownies.svg">🍫 براونيز الكراميل</option>
+              <option value="assets/cheesecake.svg">🍰 تشيز كيك التوت</option>
+              <option value="assets/baklava.svg">🍯 بقلاوة فستق ملكية</option>
+              <option value="assets/cinnabon.svg">🥐 سينابون رولز</option>
+              <option value="assets/honey_cake.svg">🍮 كيكة العسل الروسية</option>
+              <option value="assets/cookies.svg">🍪 كوكيز الشوكولاتة</option>
+              <option value="assets/macarons.svg">🍬 ماكرون فرنسي ملون</option>
+              <option value="assets/truffles.svg">🍩 ترافل شوكولاتة بلجيكية</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>السعر (ر.س)</label>
+            <input type="number" id="prod-price" min="1" step="0.5" required placeholder="85" />
+          </div>
+          <div class="form-group">
+            <label>معدل البيع اليومي المتوقع</label>
+            <input type="number" id="prod-daily-rate" min="1" value="3" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>الكمية المتوفرة بالمخزون</label>
+            <input type="number" id="prod-stock" min="0" required placeholder="20" />
+          </div>
+          <div class="form-group">
+            <label>الحد الأدنى للتنبيه الذكي</label>
+            <input type="number" id="prod-min-stock" min="1" required placeholder="5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>وصف المنتج</label>
+          <textarea id="prod-desc" rows="2" placeholder="وصف شهي ومختصر للمنتج..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">💾 حفظ المنتج في المتجر</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات المنبثقة -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
